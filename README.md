@@ -110,7 +110,7 @@ git clone https://github.com/iuill/kotoba-drill-browser-app.git
 cd kotoba-drill-browser-app
 ```
 
-[開発ガイド](docs/development.md#開発環境)に沿ってコンテナを起動し、コンテナ内で実行します。既定のDev ContainerはホストのCodex standaloneを使います。補助CLIを使わないCompose起動手順も開発ガイドにあります。
+[開発ガイド](docs/development.md#開発環境)に沿ってコンテナを起動し、コンテナ内で実行します。ホストの補助CLIや認証情報は不要です。
 
 ```bash
 bun install --frozen-lockfile

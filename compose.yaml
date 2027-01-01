@@ -8,7 +8,6 @@ services:
     init: true
     command: sleep infinity
     environment:
-      GH_CONFIG_DIR: /home/node/.config/gh
       DISABLE_AUTOUPDATER: "1"
     volumes:
       - .:/workspaces/main

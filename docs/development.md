@@ -6,7 +6,7 @@
 
 React＋TypeScript＋Vite、Bunを使用します。標準環境はLinuxのDev Containerです。WindowsではWSL2上のLinuxファイルシステムにチェックアウトし、DockerのWSL連携を有効にします。
 
-VS Codeで「Reopen in Container」を実行します。既定の構成はホストのCodex standaloneを必要とします。下の「補助CLIの共有」を参照してください。Dockerfile等の変更後は「Rebuild Container」で再構築します。
+VS Codeで「Reopen in Container」を実行します。Dockerfile等の変更後は「Rebuild Container」で再構築します。
 
 ホストからDev Container CLIを使う場合：
 
@@ -24,9 +24,9 @@ bun run dev
 
 ホストのブラウザから `http://localhost:25173` を開きます。本番ビルドのプレビューは `http://localhost:24173` です。
 
-### 補助CLIを使わずに起動する
+### Compose で直接起動する
 
-同じ[Dockerfile](../.devcontainer/Dockerfile)と[Compose定義](../compose.yaml)を直接使えます。この起動方法では、Dev Container側のCodexチェック・認証マウント・初期設定フックは実行されません。
+同じ[Dockerfile](../.devcontainer/Dockerfile)と[Compose定義](../compose.yaml)を直接使えます。この起動方法では、Dev Container の Features（GitHub CLI など）と拡張機能のインストールは実行されません。
 
 Compose単独起動では、ホストに合わせたコンテナユーザーのUID/GID自動調整も行いません。Linuxのバインドマウントではホスト側の所有者・権限が適用されるため、コンテナの `node` ユーザーがチェックアウト先へ書き込めることが前提です。UID/GIDが異なり書き込めない場合は、ユーザーIDやグループ権限を合わせてから依存をインストールしてください。[Dev ContainerのUID/GID調整](https://code.visualstudio.com/remote/advancedcontainers/add-nonroot-user)も参照できます。
 
@@ -51,12 +51,10 @@ docker compose exec --user node --workdir /workspaces/main dev bash
 Composeはリポジトリ直下の `.env` を読みます。シェルでexportした同名の値があれば、そちらが優先されます。
 別ホストからマイクを使う場合はHTTPSを用意し、ブラウザでマイクを許可してください。`KOTOBA_HTTPS_HOST` 自体はTLSやプロキシを設定しません。
 
-### 補助CLIの共有
+### 補助CLIの利用
 
-既定の[devcontainer.json](../.devcontainer/devcontainer.json)は、ホストの `~/.codex/packages/standalone/` を読み取り専用で共有します。`current/bin/codex` が実行できない場合は起動前チェックで停止します。Codexの導入・更新はホスト側で行います。
-
-ホストの `~/.codex/auth.json`、`~/.claude/.credentials.json`、`~/.config/gh/` は書き込み可能で共有され、認証更新はホストにも反映されます。共有元がなければ初期ファイル・ディレクトリを作成しますが、ログインは行いません。Codex・Claudeの設定や履歴全体は共有しません。
-Claude CodeとGitHub CLIは固定版をコンテナへ導入します。アプリのビルド・テストにこれらの認証は不要です。
+既定の構成はホストの補助CLIや認証情報を共有しません。必要な場合はコンテナ内でログインしてください。
+Dev Container では Claude Code と GitHub CLI の固定版を導入します。アプリのビルド・テストにこれらの認証は不要です。
 
 [CI用Dev Container](../.devcontainer/ci/devcontainer.json)は同じDockerfileを使い、ホストのCodex・認証共有・ポート公開を必要としません。
 
